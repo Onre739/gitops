@@ -1,0 +1,8 @@
+kind: Kustomization
+resources:
+  - app.yaml
+
+# Tato část dynamicky nahradí tag ve všech načtených manifestech
+images:
+  - name: ghcr.io/onre739/pastebin
+    newTag: sha-1234567

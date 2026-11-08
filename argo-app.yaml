@@ -3,6 +3,16 @@ kind: Application
 metadata:
   name: pastebin-app
   namespace: argocd
+  annotations:
+    # 1. Alias "pastebin" a adresa image, který se má v GHCR sledovat
+    argocd-image-updater.argoproj.io/image-list: pastebin=ghcr.io/onre739/pastebin
+
+    # 2. Strategie hledání (latest = vezme ten úplně nejnověji nahraný image)
+    argocd-image-updater.argoproj.io/pastebin.update-strategy: latest
+
+    # 3. Instrukce, že zjištěný tag se má předat nástroji Kustomize
+    argocd-image-updater.argoproj.io/pastebin.kustomize.image-name: ghcr.io/onre739/pastebin
+
 spec:
   project: default
   source:
