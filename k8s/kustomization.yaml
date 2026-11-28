@@ -1,6 +1,7 @@
 kind: Kustomization
 resources:
   - app.yaml
+  - certificates.yaml
 
 # Tato část dynamicky nahradí tag ve všech načtených manifestech
 images:
