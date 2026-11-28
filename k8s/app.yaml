@@ -79,19 +79,54 @@ spec:
 
 ---
 
+# apiVersion: networking.k8s.io/v1
+# kind: Ingress
+# metadata:
+#   name: pastebin-ingress
+# spec:
+#   rules:
+#   - host: pastebin.local                 # Doména, kterou jsi nastavil v hosts C:\Windows\System32\drivers\etc\hosts
+#     http:
+#       paths:
+#       - path: /
+#         pathType: Prefix
+#         backend:
+#           service:
+#             name: pastebin-service
+#             port:
+#               number: 80
+
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: pastebin-ingress
 spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - k8s.onredev.com
+      secretName: k8s-per-domain-tls
+    - hosts:
+        - pastebin.k8s.onredev.com
+      secretName: k8s-wildcard-tls
   rules:
-  - host: pastebin.local                 # Doména, kterou jsi nastavil v hosts C:\Windows\System32\drivers\etc\hosts
-    http:
-      paths:
-      - path: /
-        pathType: Prefix
-        backend:
-          service:
-            name: pastebin-service
-            port:
-              number: 80
+    - host: k8s.onredev.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: pastebin-service
+                port:
+                  number: 80
+    - host: pastebin.k8s.onredev.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: pastebin-service
+                port:
+                  number: 80
